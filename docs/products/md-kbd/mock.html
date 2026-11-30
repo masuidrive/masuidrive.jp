@@ -29,7 +29,7 @@
     </div>
     <div class="sr-status" role="status" aria-live="polite"><span class="mode-label">QWERTY</span><span class="last-input">準備完了</span></div>
     <div class="keyboard" role="group" aria-label="画面キーボード">
-      <div class="candidate-area"><button class="snippet-action" type="button" data-quick-picker="snippets" aria-label="登録した定型文を選ぶ" title="登録した定型文を選ぶ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="personal-info-action" type="button" data-quick-picker="personal" aria-label="登録した個人情報を選ぶ" title="登録した個人情報を選ぶ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 7.5c1.38 0 2.5 1.12 2.5 2.5S10.38 12.5 9 12.5 6.5 11.38 6.5 10 7.62 7.5 9 7.5zM14 17H5.5v-.75c0-1.42 2.84-2.2 4.25-2.2s4.25.78 4.25 2.2V17zm4-2h-3v-1h3v1zm0-3h-3v-1h3v1zm0-3h-3V8h3v1z"/></svg></button><div class="candidate-bar" role="listbox" aria-label="入力候補" hidden></div></div>
+      <div class="candidate-area"><button class="snippet-action" type="button" data-quick-picker="snippets" aria-label="登録した定型文を選ぶ" title="登録した定型文を選ぶ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 15h8M8 19h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="personal-info-action" type="button" data-quick-picker="personal" aria-label="登録した個人情報を選ぶ" title="登録した個人情報を選ぶ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 7.5c1.38 0 2.5 1.12 2.5 2.5S10.38 12.5 9 12.5 6.5 11.38 6.5 10 7.62 7.5 9 7.5zM14 17H5.5v-.75c0-1.42 2.84-2.2 4.25-2.2s4.25.78 4.25 2.2V17zm4-2h-3v-1h3v1zm0-3h-3v-1h3v1zm0-3h-3V8h3v1z"/></svg></button><button class="drawing-action" type="button" aria-label="お絵描きを開く" title="お絵描きを開く" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 L16 5 L19 8 L7 20 L3 21 Z M14 7 L17 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="candidate-bar" role="listbox" aria-label="入力候補" hidden></div></div>
       <div class="keys"></div>
       <div class="trackpad-status" role="status" aria-live="polite" hidden>←↓↑→</div>
       <div class="popup" aria-hidden="true" hidden></div>
@@ -73,11 +73,14 @@
   #ios-keyboard-demo .candidate-bar[hidden] { display:flex; visibility:hidden; }
   #ios-keyboard-demo .candidate-bar button { flex:0 0 auto; min-width:82px; height:38px; padding:0 14px; border:0; border-radius:7px; background:var(--ik-key); color:var(--ik-ink); font-size:15px; box-shadow:0 1px 0 light-dark(#898c94,#141416); }
   #ios-keyboard-demo .candidate-area > .snippet-action,
-  #ios-keyboard-demo .candidate-area > .personal-info-action { flex:0 0 38px; width:38px; height:38px; margin-right:10px; padding:0; border:0; border-radius:0; background:transparent; color:var(--ik-key-muted); font-size:20px; box-shadow:none; }
+  #ios-keyboard-demo .candidate-area > .personal-info-action,
+  #ios-keyboard-demo .candidate-area > .drawing-action { flex:0 0 38px; width:38px; height:38px; margin-right:10px; padding:0; border:0; border-radius:0; background:transparent; color:var(--ik-key-muted); font-size:20px; box-shadow:none; }
   #ios-keyboard-demo .candidate-area > .snippet-action[hidden],
-  #ios-keyboard-demo .candidate-area > .personal-info-action[hidden] { display:none; }
+  #ios-keyboard-demo .candidate-area > .personal-info-action[hidden],
+  #ios-keyboard-demo .candidate-area > .drawing-action[hidden] { display:none; }
   #ios-keyboard-demo .candidate-area > .snippet-action svg,
-  #ios-keyboard-demo .candidate-area > .personal-info-action svg { width:24px; height:24px; fill:currentColor; vertical-align:middle; }
+  #ios-keyboard-demo .candidate-area > .personal-info-action svg,
+  #ios-keyboard-demo .candidate-area > .drawing-action svg { width:24px; height:24px; fill:currentColor; vertical-align:middle; }
   #ios-keyboard-demo .candidate-bar.emoji-category-bar { padding:0 5px; gap:1px; overflow-x:auto; }
   #ios-keyboard-demo .candidate-bar.emoji-category-bar button { flex:0 0 48px; min-width:48px; width:48px; height:48px; padding:0; border-radius:0; background:transparent; box-shadow:none; font-size:20px; color:var(--ik-key-muted); }
   #ios-keyboard-demo .candidate-bar.emoji-category-bar button[aria-selected=true] { color:var(--ik-blue); border-bottom:2px solid var(--ik-blue); }
@@ -88,6 +91,18 @@
   #ios-keyboard-demo .keys.personal-info-picker .voice-bottom .key.space { grid-column:span 2; }
   #ios-keyboard-demo .keys.personal-info-picker .personal-info-values { display:flex; flex-wrap:wrap; align-content:flex-start; align-items:flex-start; gap:6px; height:165px; overflow-y:auto; padding:8px 3px 5px 3px; box-sizing:border-box; }
   #ios-keyboard-demo .keys.personal-info-picker .personal-info-values button { flex:0 0 auto; max-width:100%; height:44px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; border:0; border-radius:7px; background:var(--ik-key); color:var(--ik-ink); box-shadow:0 1px 0 light-dark(#898c94,#141416); font:400 16px inherit; text-align:center; padding:0 12px; }
+  #ios-keyboard-demo .candidate-bar.drawing-history { padding:3px 0; gap:5px; }
+  #ios-keyboard-demo .candidate-bar.drawing-history button { min-width:44px; width:44px; height:42px; padding:2px; overflow:hidden; }
+  #ios-keyboard-demo .candidate-bar.drawing-history button[aria-selected=true] { outline:2px solid var(--ik-blue); outline-offset:-2px; }
+  #ios-keyboard-demo .candidate-bar.drawing-history img { width:100%; height:100%; object-fit:contain; background:white; }
+  #ios-keyboard-demo .keys.drawing-picker { height:220px; display:flex; flex-direction:column; overflow:hidden; }
+  #ios-keyboard-demo .drawing-tools, #ios-keyboard-demo .drawing-footer { display:flex; gap:4px; padding:2px 4px; box-sizing:border-box; height:40px; flex:0 0 40px; }
+  #ios-keyboard-demo .drawing-tools button, #ios-keyboard-demo .drawing-footer button { border:0; border-radius:5px; background:var(--ik-key); color:var(--ik-ink); min-width:34px; height:36px; font:inherit; }
+  #ios-keyboard-demo .drawing-tools button { flex:1 1 0; min-width:0; }
+  #ios-keyboard-demo .drawing-tools button[aria-pressed=true] { outline:2px solid var(--ik-blue); outline-offset:-2px; }
+  #ios-keyboard-demo .drawing-canvas-wrap { flex:1 1 auto; min-height:0; display:flex; justify-content:center; align-items:center; overflow:hidden; }
+  #ios-keyboard-demo .drawing-canvas { height:100%; width:auto; max-width:calc(100% - 12px); aspect-ratio:5/2; background:white; touch-action:none; }
+  #ios-keyboard-demo .drawing-footer button:last-child { margin-left:auto; padding:0 12px; }
   #ios-keyboard-demo .key-row { display:flex; justify-content:center; height:45px; margin-bottom:10px; gap:0; }
   #ios-keyboard-demo .key { display:flex; position:relative; justify-content:center; align-items:center; flex:1; min-width:0; height:100%; background:none; border:0; padding:0 3px; font-size:25px; font-weight:400; touch-action:none; }
   #ios-keyboard-demo .key-face { display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--ik-key); border-radius:5px; box-shadow:0 1px 0 light-dark(#898c94,#141416); width:100%; height:100%; pointer-events:none; }
@@ -222,7 +237,7 @@
   const root = document.getElementById('ios-keyboard-demo');
   const $ = selector => root.querySelector(selector);
   const editor = $('textarea'), keyboard = $('.keyboard'), keys = $('.keys'), popup = $('.popup');
-  const candidateBar = $('.candidate-bar'), snippetAction = $('.snippet-action'), personalInfoAction = $('.personal-info-action'), trackpadStatus = $('.trackpad-status');
+  const candidateBar = $('.candidate-bar'), snippetAction = $('.snippet-action'), personalInfoAction = $('.personal-info-action'), drawingAction = $('.drawing-action'), trackpadStatus = $('.trackpad-status');
   const snippetCardPath = snippetAction.querySelector('path').getAttribute('d');
   const personalInfoCardPath = personalInfoAction.querySelector('path').getAttribute('d');
   const kanaRows = [
@@ -628,10 +643,63 @@
     else {language='kana';layer='letters';}
     pendingModifier=null;clearComposition();announce('レイヤーを切り替え');render(true);
   }
+  const drawingColors=['#202124','#f44336','#ff9800','#ffd600','#43a047','#1e88e5','#8e24aa'];
+  const drawingState={active:false,pages:[],pageId:null,color:0,erasing:false,eraseColor:null,undo:[],zoom:1,pointers:new Map(),stroke:null};
+  try { const saved=JSON.parse(localStorage.getItem('md-kbd-drawings-v1')||'null'); if(Array.isArray(saved))drawingState.pages=saved.slice(0,10); } catch(_) {}
+  if(!drawingState.pages.length)drawingState.pages=[{id:String(Date.now()),strokes:[]}];
+  drawingState.pageId=drawingState.pages[0].id;
+  const currentDrawing=()=>drawingState.pages.find(page=>page.id===drawingState.pageId)||drawingState.pages[0];
+  function saveDrawing(){try{localStorage.setItem('md-kbd-drawings-v1',JSON.stringify(drawingState.pages));}catch(_){}}
+  function markDrawingEdited(){const page=currentDrawing();drawingState.pages=drawingState.pages.filter(item=>item!==page);drawingState.pages.unshift(page);saveDrawing();}
+  function drawPage(page,size=512){
+    const output=document.createElement('canvas');output.width=size;output.height=Math.max(1,Math.round(size*.4));
+    const context=output.getContext('2d');context.fillStyle='white';context.fillRect(0,0,output.width,output.height);
+    const layers=drawingColors.map(()=>{const canvas=document.createElement('canvas');canvas.width=size;canvas.height=output.height;return canvas;});
+    for(const stroke of page.strokes){
+      const indices=stroke.erase?(stroke.color===-1?drawingColors.map((_,index)=>index):[stroke.color]):[stroke.color];
+      for(const index of indices){const layer=layers[index];if(!layer)continue;const ctx=layer.getContext('2d');
+        ctx.save();ctx.globalCompositeOperation=stroke.erase?'destination-out':'source-over';
+        ctx.strokeStyle=stroke.erase?'#000':drawingColors[index];ctx.globalAlpha=stroke.erase?1:.88;
+        ctx.lineWidth=(stroke.erase?.035:.009)*size;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();
+        stroke.points.forEach(([x,y],pointIndex)=>pointIndex?ctx.lineTo(x*size,y*output.height):ctx.moveTo(x*size,y*output.height));
+        if(stroke.points.length===1)ctx.lineTo(stroke.points[0][0]*size+.1,stroke.points[0][1]*output.height);
+        ctx.stroke();ctx.restore();
+      }
+    }
+    layers.forEach(layer=>context.drawImage(layer,0,0));return output;
+  }
+  function drawingNewPage(){const page={id:String(Date.now())+Math.random(),strokes:[]};drawingState.pages.unshift(page);drawingState.pages.length=Math.min(10,drawingState.pages.length);drawingState.pageId=page.id;drawingState.undo=[];drawingState.zoom=1;saveDrawing();render();}
+  function drawingUndo(){const before=drawingState.undo.pop();if(!before)return;currentDrawing().strokes=before;markDrawingEdited();render();}
+  function drawingEdit(strokes){drawingState.undo.push(currentDrawing().strokes.slice());if(drawingState.undo.length>30)drawingState.undo.shift();currentDrawing().strokes=strokes;markDrawingEdited();render();}
+  function drawingButton(label,action,title){const button=document.createElement('button');button.type='button';button.dataset.drawing=action;button.textContent=label;button.setAttribute('aria-label',title);button.title=title;return button;}
+  function renderDrawingHistory(){candidateBar.replaceChildren();candidateBar.hidden=false;candidateBar.className='candidate-bar drawing-history';
+    candidateBar.append(drawingButton('＋','new','新しいページ'));
+    drawingState.pages.forEach((page,index)=>{const button=drawingButton('','select:'+page.id,'保存した絵 '+(index+1));button.setAttribute('aria-selected',String(page.id===drawingState.pageId));const image=document.createElement('img');image.alt='';image.src=drawPage(page,72).toDataURL('image/png');button.append(image);candidateBar.append(button);});
+  }
+  function renderDrawingKeys(){keyMap=new Map();keys.replaceChildren();keys.className='keys drawing-picker';
+    const tools=document.createElement('div');tools.className='drawing-tools';
+    drawingColors.forEach((color,index)=>{const button=drawingButton('●','color:'+index,'ペン '+(index+1));button.style.color=color;button.setAttribute('aria-pressed',String(!drawingState.erasing&&drawingState.color===index));tools.append(button);});
+    const eraser=drawingButton('⌫','eraser','消しゴム。長押しで色を選択');eraser.setAttribute('aria-pressed',String(drawingState.erasing));tools.append(eraser);
+    const wrap=document.createElement('div');wrap.className='drawing-canvas-wrap';const canvas=drawPage(currentDrawing());canvas.className='drawing-canvas';canvas.style.transform='scale('+drawingState.zoom+')';wrap.append(canvas);
+    const footer=document.createElement('div');footer.className='drawing-footer';footer.append(drawingButton('‹','back','文字入力に戻る'),drawingButton('↶','undo','元に戻す'),drawingButton('×','clear','現在の絵を全消去'),drawingButton('貼り付け','paste','画像を貼り付け'));keys.append(wrap,tools,footer);
+    function showEraserColors(){tools.replaceChildren(drawingButton('全','erasecolor:-1','すべての色'));
+      drawingColors.forEach((color,index)=>{const button=drawingButton('●','erasecolor:'+index,'色 '+(index+1)+'だけ消す');button.style.color=color;tools.append(button);});}
+    let longPress=null;eraser.addEventListener('pointerdown',()=>{longPress=setTimeout(()=>{showEraserColors();longPress=null;},500);});
+    ['pointerup','pointercancel','pointerleave'].forEach(name=>eraser.addEventListener(name,()=>{if(longPress){clearTimeout(longPress);longPress=null;}}));
+    eraser.addEventListener('contextmenu',event=>{event.preventDefault();showEraserColors();});
+    function point(event){const bounds=canvas.getBoundingClientRect();return [Math.max(0,Math.min(1,(event.clientX-bounds.left)/bounds.width)),Math.max(0,Math.min(1,(event.clientY-bounds.top)/bounds.height))];}
+    canvas.addEventListener('pointerdown',event=>{event.preventDefault();canvas.setPointerCapture(event.pointerId);drawingState.pointers.set(event.pointerId,[event.clientX,event.clientY]);if(drawingState.pointers.size===1)drawingState.stroke={color:drawingState.erasing?(drawingState.eraseColor??-1):drawingState.color,erase:drawingState.erasing,points:[point(event)]};else drawingState.stroke=null;});
+    canvas.addEventListener('pointermove',event=>{if(!drawingState.pointers.has(event.pointerId))return;const before=[...drawingState.pointers.values()];drawingState.pointers.set(event.pointerId,[event.clientX,event.clientY]);if(drawingState.pointers.size===2){const after=[...drawingState.pointers.values()];const dist=values=>Math.hypot(values[0][0]-values[1][0],values[0][1]-values[1][1]);drawingState.zoom=Math.max(1,Math.min(4,drawingState.zoom*dist(after)/Math.max(1,dist(before))));canvas.style.transform='scale('+drawingState.zoom+')';drawingState.stroke=null;return;}if(drawingState.stroke){drawingState.stroke.points.push(point(event));const updated=drawPage({...currentDrawing(),strokes:[...currentDrawing().strokes,drawingState.stroke]});canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);canvas.getContext('2d').drawImage(updated,0,0);}});
+    const end=event=>{if(!drawingState.pointers.has(event.pointerId))return;drawingState.pointers.delete(event.pointerId);if(drawingState.stroke){drawingState.stroke.points.push(point(event));drawingEdit([...currentDrawing().strokes,drawingState.stroke]);}drawingState.stroke=null;};
+    canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',event=>{drawingState.pointers.delete(event.pointerId);drawingState.stroke=null;});
+  }
   function renderCandidates() {
     candidateBar.replaceChildren();
     snippetAction.hidden=true;
     personalInfoAction.hidden=true;
+    drawingAction.hidden=true;
+    if(drawingState.active) { renderDrawingHistory(); return; }
+    candidateBar.classList.remove('drawing-history');
     const backPath='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z';
     for(const [button,category,cardPath,label] of [[snippetAction,'snippets',snippetCardPath,'定型文'],[personalInfoAction,'personal',personalInfoCardPath,'個人情報']]) {
       const active=personalInfoPickerVisible&&personalInfoPickerCategory===category;
@@ -659,7 +727,7 @@
       resetCandidateScrollIfChanged('emoji-category');return;
     }
     candidateBar.setAttribute('role','listbox');candidateBar.setAttribute('aria-label','入力候補');
-    if(personalInfoPickerVisible) { snippetAction.hidden=false;personalInfoAction.hidden=false;candidateBar.hidden=true;resetCandidateScrollIfChanged('quick-picker-'+personalInfoPickerCategory);return; }
+    if(personalInfoPickerVisible) { snippetAction.hidden=false;personalInfoAction.hidden=false;drawingAction.hidden=false;candidateBar.hidden=true;resetCandidateScrollIfChanged('quick-picker-'+personalInfoPickerCategory);return; }
     if(language==='kana'&&layer==='letters'&&composition.reading) {
       candidateBar.hidden=false;
       composition.candidates.forEach((candidate,index)=>{
@@ -697,6 +765,7 @@
     if(!composition.reading&&!slashPrefix()&&!englishPrefix()) {
       snippetAction.hidden=false;
       personalInfoAction.hidden=false;
+      drawingAction.hidden=false;
     }
   }
   function resetCandidateScrollIfChanged(contentKey) {
@@ -1125,6 +1194,7 @@
     return button;
   }
   function renderKeys() {
+    if(drawingState.active) { renderDrawingKeys(); return; }
     if(personalInfoPickerVisible) {
       keyMap=new Map();keys.replaceChildren();keys.className='keys kana voice personal-info-picker';
       const values=document.createElement('div');values.className='personal-info-values';
@@ -1188,7 +1258,7 @@
   function render(force=false) {
     if(active.size&&!force)return;
     renderCandidates();renderKeys();
-    $('.mode-label').textContent=voiceDemo.active?'音声入力':language==='kana'?(layer==='emoji'?'絵文字':layer==='letters'?'日本語':'テンキー'):layer==='letters'?'QWERTY':'記号';
+    $('.mode-label').textContent=drawingState.active?'お絵描き':voiceDemo.active?'音声入力':language==='kana'?(layer==='emoji'?'絵文字':layer==='letters'?'日本語':'テンキー'):layer==='letters'?'QWERTY':'記号';
     if(pendingModifier)$('.mode-label').textContent+=' · '+modifierLabel(pendingModifier)+'（次のキー）';
     const dualButton=$('[data-dual]');
     dualButton.setAttribute('aria-pressed',String(dualEnabled));
@@ -1407,6 +1477,21 @@
   keyboard.addEventListener('pointercancel',e=>{finishEmojiViewportGesture(e.pointerId,false);finish(e,true)});
   keyboard.addEventListener('lostpointercapture',e=>{finishEmojiViewportGesture(e.pointerId,false);finish(e,true)});
   root.addEventListener('click',e=>{
+    if(e.target.closest('.drawing-action')) { drawingState.active=true;personalInfoPickerVisible=false;render();announce('お絵描きを開く');return; }
+    const drawingButton=e.target.closest('button[data-drawing]');
+    if(drawingButton) {
+      const command=drawingButton.dataset.drawing;
+      if(command==='new')drawingNewPage();
+      else if(command==='back'){drawingState.active=false;render();}
+      else if(command==='undo')drawingUndo();
+      else if(command==='clear')drawingEdit([]);
+      else if(command==='eraser'){drawingState.erasing=true;drawingState.eraseColor=null;render();}
+      else if(command==='paste')announce('ブラウザの入力欄は画像に対応していません。絵は保持します');
+      else if(command.startsWith('color:')){drawingState.erasing=false;drawingState.color=Number(command.split(':')[1]);render();}
+      else if(command.startsWith('erasecolor:')){drawingState.erasing=true;drawingState.eraseColor=Number(command.split(':')[1]);render();}
+      else if(command.startsWith('select:')){drawingState.pageId=command.slice(7);drawingState.undo=[];drawingState.zoom=1;render();}
+      return;
+    }
     const voiceCandidate=e.target.closest('button[data-voice-candidate]');
     if(voiceCandidate) {commitVoiceCandidate(Number(voiceCandidate.dataset.voiceCandidate),voiceCandidate);return;}
     const personalInfo=e.target.closest('button[data-personal-info]');
