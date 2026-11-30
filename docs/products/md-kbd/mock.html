@@ -91,18 +91,37 @@
   #ios-keyboard-demo .keys.personal-info-picker .voice-bottom .key.space { grid-column:span 2; }
   #ios-keyboard-demo .keys.personal-info-picker .personal-info-values { display:flex; flex-wrap:wrap; align-content:flex-start; align-items:flex-start; gap:6px; height:165px; overflow-y:auto; padding:8px 3px 5px 3px; box-sizing:border-box; }
   #ios-keyboard-demo .keys.personal-info-picker .personal-info-values button { flex:0 0 auto; max-width:100%; height:44px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; border:0; border-radius:7px; background:var(--ik-key); color:var(--ik-ink); box-shadow:0 1px 0 light-dark(#898c94,#141416); font:400 16px inherit; text-align:center; padding:0 12px; }
-  #ios-keyboard-demo .candidate-bar.drawing-history { padding:3px 0; gap:5px; }
-  #ios-keyboard-demo .candidate-bar.drawing-history button { min-width:44px; width:44px; height:42px; padding:2px; overflow:hidden; }
-  #ios-keyboard-demo .candidate-bar.drawing-history button[aria-selected=true] { outline:2px solid var(--ik-blue); outline-offset:-2px; }
-  #ios-keyboard-demo .candidate-bar.drawing-history img { width:100%; height:100%; object-fit:contain; background:white; }
-  #ios-keyboard-demo .keys.drawing-picker { height:220px; display:flex; flex-direction:column; overflow:hidden; }
-  #ios-keyboard-demo .drawing-tools, #ios-keyboard-demo .drawing-footer { display:flex; gap:4px; padding:2px 4px; box-sizing:border-box; height:40px; flex:0 0 40px; }
-  #ios-keyboard-demo .drawing-tools button, #ios-keyboard-demo .drawing-footer button { border:0; border-radius:5px; background:var(--ik-key); color:var(--ik-ink); min-width:34px; height:36px; font:inherit; }
-  #ios-keyboard-demo .drawing-tools button { flex:1 1 0; min-width:0; }
-  #ios-keyboard-demo .drawing-tools button[aria-pressed=true] { outline:2px solid var(--ik-blue); outline-offset:-2px; }
-  #ios-keyboard-demo .drawing-canvas-wrap { flex:1 1 auto; min-height:0; display:flex; justify-content:center; align-items:center; overflow:hidden; }
-  #ios-keyboard-demo .drawing-canvas { height:100%; width:auto; max-width:calc(100% - 12px); aspect-ratio:5/2; background:white; touch-action:none; }
-  #ios-keyboard-demo .drawing-footer button:last-child { margin-left:auto; padding:0 12px; }
+  #ios-keyboard-demo .keyboard.drawing-active { padding-top:0; }
+  #ios-keyboard-demo .keyboard.drawing-active .candidate-area { display:none; }
+  #ios-keyboard-demo .keys.drawing-picker { height:278px; display:flex; position:relative; overflow:hidden; gap:7px; padding:8px 8px 9px; background:var(--ik-bg); }
+  #ios-keyboard-demo .drawing-toolbar { z-index:5; display:flex; flex:0 0 39px; flex-direction:column; gap:4px; }
+  #ios-keyboard-demo .drawing-tool { position:relative; display:grid; place-items:center; flex:0 0 38px; width:39px; height:38px; padding:0; border:0; border-radius:8px; background:var(--ik-key); color:var(--ik-ink); box-shadow:0 1px 0 light-dark(#898c94,#141416); }
+  #ios-keyboard-demo .drawing-tool svg { width:21px; height:21px; overflow:visible; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+  #ios-keyboard-demo .drawing-tool[aria-pressed=true] { color:var(--ik-selected-ink); background:var(--ik-selected); outline:1px solid var(--ik-blue); }
+  #ios-keyboard-demo .drawing-tool.paste { margin-top:auto; }
+  #ios-keyboard-demo .drawing-viewport { position:relative; flex:1 1 auto; min-width:0; overflow:hidden; border-radius:7px; background:white; touch-action:none; }
+  #ios-keyboard-demo .drawing-canvas { position:absolute; transform-origin:0 0; background:white; touch-action:none; }
+  #ios-keyboard-demo .drawing-close { position:absolute; z-index:4; top:7px; right:7px; display:grid; place-items:center; width:32px; height:32px; padding:0; border:0; border-radius:7px; background:color-mix(in srgb,var(--ik-paper) 92%,transparent); color:var(--ik-muted); font-size:25px; line-height:1; }
+  #ios-keyboard-demo .drawing-minimap { position:absolute; z-index:4; right:8px; bottom:7px; width:82px; height:34px; padding:0; border:1px solid color-mix(in srgb,var(--ik-muted) 50%,transparent); border-radius:3px; background:color-mix(in srgb,#fff 75%,transparent); opacity:.55; pointer-events:none; }
+  #ios-keyboard-demo .drawing-minimap[hidden] { display:none; }
+  #ios-keyboard-demo .drawing-popover { position:absolute; z-index:8; left:54px; background:var(--ik-key); color:var(--ik-ink); border:1px solid color-mix(in srgb,var(--ik-muted) 45%,transparent); border-radius:9px; box-shadow:0 6px 18px #0006; }
+  #ios-keyboard-demo .drawing-canvas-menu { top:8px; height:38px; padding:0 12px; font-size:14px; white-space:nowrap; }
+  #ios-keyboard-demo .drawing-palette { top:89px; display:flex; flex-direction:column; gap:7px; padding:7px; }
+  #ios-keyboard-demo .drawing-palette-row { display:flex; gap:7px; }
+  #ios-keyboard-demo .drawing-color, #ios-keyboard-demo .drawing-width { display:grid; place-items:center; width:31px; height:31px; padding:0; border:2px solid #fff4; border-radius:8px; background:#55555b; }
+  #ios-keyboard-demo .drawing-color[aria-pressed=true], #ios-keyboard-demo .drawing-width[aria-pressed=true] { outline:2px solid var(--ik-blue); outline-offset:1px; }
+  #ios-keyboard-demo .drawing-color i { display:block; width:17px; height:17px; border-radius:50%; }
+  #ios-keyboard-demo .drawing-width { width:49px; height:29px; }
+  #ios-keyboard-demo .drawing-width i { display:block; width:29px; border-radius:20px; background:var(--ik-ink); }
+  #ios-keyboard-demo .drawing-page-list { position:absolute; z-index:9; inset:0; display:none; padding:8px 8px 8px 54px; background:var(--ik-bg); }
+  #ios-keyboard-demo .drawing-page-list.open { display:block; }
+  #ios-keyboard-demo .drawing-list-head { height:32px; display:flex; align-items:center; gap:8px; color:var(--ik-ink); font-size:14px; font-weight:600; }
+  #ios-keyboard-demo .drawing-list-head button { width:29px; height:29px; padding:0; border:0; border-radius:6px; background:var(--ik-key); color:var(--ik-ink); font-size:22px; line-height:1; }
+  #ios-keyboard-demo .drawing-list-head .drawing-list-close { margin-left:auto; }
+  #ios-keyboard-demo .drawing-page-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:43px; gap:6px; height:calc(100% - 37px); overflow-y:auto; align-content:start; }
+  #ios-keyboard-demo .drawing-page-grid button { padding:1px; overflow:hidden; border:2px solid transparent; border-radius:6px; background:white; }
+  #ios-keyboard-demo .drawing-page-grid button[aria-selected=true] { border-color:var(--ik-blue); }
+  #ios-keyboard-demo .drawing-page-grid canvas { width:100%; height:100%; object-fit:contain; }
   #ios-keyboard-demo .key-row { display:flex; justify-content:center; height:45px; margin-bottom:10px; gap:0; }
   #ios-keyboard-demo .key { display:flex; position:relative; justify-content:center; align-items:center; flex:1; min-width:0; height:100%; background:none; border:0; padding:0 3px; font-size:25px; font-weight:400; touch-action:none; }
   #ios-keyboard-demo .key-face { display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--ik-key); border-radius:5px; box-shadow:0 1px 0 light-dark(#898c94,#141416); width:100%; height:100%; pointer-events:none; }
@@ -644,7 +663,10 @@
     pendingModifier=null;clearComposition();announce('レイヤーを切り替え');render(true);
   }
   const drawingColors=['#202124','#f44336','#ff9800','#ffd600','#43a047','#1e88e5','#8e24aa'];
-  const drawingState={active:false,pages:[],pageId:null,color:0,erasing:false,eraseColor:null,undo:[],zoom:1,pointers:new Map(),stroke:null};
+  // Keep all seven persisted color indices: new controls intentionally hide the legacy yellow (3).
+  const drawingVisibleColors=[0,1,2,4,5,6],drawingWidths=[.0045,.009,.017,.028];
+  const drawingState={active:false,pages:[],pageId:null,color:0,widthIndex:1,tool:'pen',eraseColor:null,undo:[],redo:[],zoom:1,panX:0,panY:0,pointers:new Map(),stroke:null,palette:null,canvasMenu:false,listOpen:false,drawingPointerDown:false};
+  drawingAction.addEventListener('click',event=>{event.stopPropagation();drawingState.active=true;personalInfoPickerVisible=false;render(true);announce('お絵描きを開く');});
   try { const saved=JSON.parse(localStorage.getItem('md-kbd-drawings-v1')||'null'); if(Array.isArray(saved))drawingState.pages=saved.slice(0,10); } catch(_) {}
   if(!drawingState.pages.length)drawingState.pages=[{id:String(Date.now()),strokes:[]}];
   drawingState.pageId=drawingState.pages[0].id;
@@ -660,7 +682,7 @@
       for(const index of indices){const layer=layers[index];if(!layer)continue;const ctx=layer.getContext('2d');
         ctx.save();ctx.globalCompositeOperation=stroke.erase?'destination-out':'source-over';
         ctx.strokeStyle=stroke.erase?'#000':drawingColors[index];ctx.globalAlpha=stroke.erase?1:.88;
-        ctx.lineWidth=(stroke.erase?.035:.009)*size;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();
+        ctx.lineWidth=(stroke.width??(stroke.erase?.035:.009))*size;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();
         stroke.points.forEach(([x,y],pointIndex)=>pointIndex?ctx.lineTo(x*size,y*output.height):ctx.moveTo(x*size,y*output.height));
         if(stroke.points.length===1)ctx.lineTo(stroke.points[0][0]*size+.1,stroke.points[0][1]*output.height);
         ctx.stroke();ctx.restore();
@@ -668,38 +690,37 @@
     }
     layers.forEach(layer=>context.drawImage(layer,0,0));return output;
   }
-  function drawingNewPage(){const page={id:String(Date.now())+Math.random(),strokes:[]};drawingState.pages.unshift(page);drawingState.pages.length=Math.min(10,drawingState.pages.length);drawingState.pageId=page.id;drawingState.undo=[];drawingState.zoom=1;saveDrawing();render();}
-  function drawingUndo(){const before=drawingState.undo.pop();if(!before)return;currentDrawing().strokes=before;markDrawingEdited();render();}
-  function drawingEdit(strokes){drawingState.undo.push(currentDrawing().strokes.slice());if(drawingState.undo.length>30)drawingState.undo.shift();currentDrawing().strokes=strokes;markDrawingEdited();render();}
-  function drawingButton(label,action,title){const button=document.createElement('button');button.type='button';button.dataset.drawing=action;button.textContent=label;button.setAttribute('aria-label',title);button.title=title;return button;}
-  function renderDrawingHistory(){candidateBar.replaceChildren();candidateBar.hidden=false;candidateBar.className='candidate-bar drawing-history';
-    candidateBar.append(drawingButton('＋','new','新しいページ'));
-    drawingState.pages.forEach((page,index)=>{const button=drawingButton('','select:'+page.id,'保存した絵 '+(index+1));button.setAttribute('aria-selected',String(page.id===drawingState.pageId));const image=document.createElement('img');image.alt='';image.src=drawPage(page,72).toDataURL('image/png');button.append(image);candidateBar.append(button);});
-  }
-  function renderDrawingKeys(){keyMap=new Map();keys.replaceChildren();keys.className='keys drawing-picker';
-    const tools=document.createElement('div');tools.className='drawing-tools';
-    drawingColors.forEach((color,index)=>{const button=drawingButton('●','color:'+index,'ペン '+(index+1));button.style.color=color;button.setAttribute('aria-pressed',String(!drawingState.erasing&&drawingState.color===index));tools.append(button);});
-    const eraser=drawingButton('⌫','eraser','消しゴム。長押しで色を選択');eraser.setAttribute('aria-pressed',String(drawingState.erasing));tools.append(eraser);
-    const wrap=document.createElement('div');wrap.className='drawing-canvas-wrap';const canvas=drawPage(currentDrawing());canvas.className='drawing-canvas';canvas.style.transform='scale('+drawingState.zoom+')';wrap.append(canvas);
-    const footer=document.createElement('div');footer.className='drawing-footer';footer.append(drawingButton('‹','back','文字入力に戻る'),drawingButton('↶','undo','元に戻す'),drawingButton('×','clear','現在の絵を全消去'),drawingButton('貼り付け','paste','画像を貼り付け'));keys.append(wrap,tools,footer);
-    function showEraserColors(){tools.replaceChildren(drawingButton('全','erasecolor:-1','すべての色'));
-      drawingColors.forEach((color,index)=>{const button=drawingButton('●','erasecolor:'+index,'色 '+(index+1)+'だけ消す');button.style.color=color;tools.append(button);});}
-    let longPress=null;eraser.addEventListener('pointerdown',()=>{longPress=setTimeout(()=>{showEraserColors();longPress=null;},500);});
-    ['pointerup','pointercancel','pointerleave'].forEach(name=>eraser.addEventListener(name,()=>{if(longPress){clearTimeout(longPress);longPress=null;}}));
-    eraser.addEventListener('contextmenu',event=>{event.preventDefault();showEraserColors();});
-    function point(event){const bounds=canvas.getBoundingClientRect();return [Math.max(0,Math.min(1,(event.clientX-bounds.left)/bounds.width)),Math.max(0,Math.min(1,(event.clientY-bounds.top)/bounds.height))];}
-    canvas.addEventListener('pointerdown',event=>{event.preventDefault();canvas.setPointerCapture(event.pointerId);drawingState.pointers.set(event.pointerId,[event.clientX,event.clientY]);if(drawingState.pointers.size===1)drawingState.stroke={color:drawingState.erasing?(drawingState.eraseColor??-1):drawingState.color,erase:drawingState.erasing,points:[point(event)]};else drawingState.stroke=null;});
-    canvas.addEventListener('pointermove',event=>{if(!drawingState.pointers.has(event.pointerId))return;const before=[...drawingState.pointers.values()];drawingState.pointers.set(event.pointerId,[event.clientX,event.clientY]);if(drawingState.pointers.size===2){const after=[...drawingState.pointers.values()];const dist=values=>Math.hypot(values[0][0]-values[1][0],values[0][1]-values[1][1]);drawingState.zoom=Math.max(1,Math.min(4,drawingState.zoom*dist(after)/Math.max(1,dist(before))));canvas.style.transform='scale('+drawingState.zoom+')';drawingState.stroke=null;return;}if(drawingState.stroke){drawingState.stroke.points.push(point(event));const updated=drawPage({...currentDrawing(),strokes:[...currentDrawing().strokes,drawingState.stroke]});canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);canvas.getContext('2d').drawImage(updated,0,0);}});
-    const end=event=>{if(!drawingState.pointers.has(event.pointerId))return;drawingState.pointers.delete(event.pointerId);if(drawingState.stroke){drawingState.stroke.points.push(point(event));drawingEdit([...currentDrawing().strokes,drawingState.stroke]);}drawingState.stroke=null;};
-    canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',event=>{drawingState.pointers.delete(event.pointerId);drawingState.stroke=null;});
+  function resetDrawingViewport(){drawingState.zoom=1;drawingState.panX=0;drawingState.panY=0;}
+  function drawingNewPage(){const page={id:String(Date.now())+Math.random(),strokes:[]};drawingState.pages.unshift(page);drawingState.pages.length=Math.min(10,drawingState.pages.length);drawingState.pageId=page.id;drawingState.undo=[];drawingState.redo=[];drawingState.palette=null;drawingState.canvasMenu=false;drawingState.listOpen=false;resetDrawingViewport();saveDrawing();render(true);}
+  function drawingUndo(){const before=drawingState.undo.pop();if(!before)return;drawingState.redo.push(currentDrawing().strokes.slice());currentDrawing().strokes=before;markDrawingEdited();render(true);}
+  function drawingRedo(){const after=drawingState.redo.pop();if(!after)return;drawingState.undo.push(currentDrawing().strokes.slice());currentDrawing().strokes=after;markDrawingEdited();render(true);}
+  function drawingEdit(strokes){drawingState.undo.push(currentDrawing().strokes.slice());if(drawingState.undo.length>30)drawingState.undo.shift();drawingState.redo=[];currentDrawing().strokes=strokes;markDrawingEdited();render(true);}
+  const drawingIcons={new:'M12 5v14M5 12h14',pen:'M4 17 16 5l3 3L7 20l-4 1zM14 7l3 3',eraser:'m5 15 7-8 7 7-5 5H9zM9 19h10',undo:'M9 7 4 12l5 5M5 12h10a4 4 0 0 1 0 8',paste:'M8 5h8v15H5V8h3zM9 4h6v3H9z',close:'M6 6l12 12M18 6 6 18',back:'M15 5 8 12l7 7',pages:'M5 5h14v14H5zM8 9h8M8 13h8M8 17h5'};
+  function drawingButton(icon,action,title,selected=false){const button=document.createElement('button');button.type='button';button.className='drawing-tool'+(action==='paste'?' paste':'');button.dataset.drawing=action;button.setAttribute('aria-label',title);button.title=title;button.setAttribute('aria-pressed',String(selected));const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',drawingIcons[icon]);svg.append(path);button.append(svg);return button;}
+  function drawingLongPress(button,callback){let timer=null,fired=false;const clear=()=>{if(timer){clearTimeout(timer);timer=null;}};const run=()=>{if(fired)return;clear();fired=true;callback();};button.addEventListener('pointerdown',event=>{fired=false;timer=setTimeout(run,500);event.stopPropagation();});['pointerup','pointercancel','pointerleave'].forEach(name=>button.addEventListener(name,event=>{clear();if(fired)event.preventDefault();}));button.addEventListener('click',event=>{if(fired){event.preventDefault();event.stopPropagation();fired=false;}});button.addEventListener('contextmenu',event=>{event.preventDefault();run();});}
+  function clampDrawingPan(viewport,canvas){const scale=Math.max(viewport.clientWidth/canvas.width,viewport.clientHeight/canvas.height)*drawingState.zoom;const x=Math.max(0,(canvas.width*scale-viewport.clientWidth)/2),y=Math.max(0,(canvas.height*scale-viewport.clientHeight)/2);drawingState.panX=Math.max(-x,Math.min(x,drawingState.panX));drawingState.panY=Math.max(-y,Math.min(y,drawingState.panY));return scale;}
+  function positionDrawingCanvas(viewport,canvas){const scale=clampDrawingPan(viewport,canvas),left=(viewport.clientWidth-canvas.width*scale)/2+drawingState.panX,top=(viewport.clientHeight-canvas.height*scale)/2+drawingState.panY;Object.assign(canvas.style,{width:canvas.width*scale+'px',height:canvas.height*scale+'px',left:left+'px',top:top+'px'});}
+  function drawMinimap(target,viewport,canvas){const ctx=target.getContext('2d'),width=target.width=164,height=target.height=68,ratio=width/canvas.width;ctx.clearRect(0,0,width,height);ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);ctx.drawImage(canvas,0,0,width,height);const scale=clampDrawingPan(viewport,canvas),left=(viewport.clientWidth-canvas.width*scale)/2+drawingState.panX,top=(viewport.clientHeight-canvas.height*scale)/2+drawingState.panY;ctx.strokeStyle='#007aff';ctx.lineWidth=2;ctx.strokeRect((-left/scale)*ratio,(-top/scale)*ratio,(viewport.clientWidth/scale)*ratio,(viewport.clientHeight/scale)*ratio);}
+  function renderDrawingPalette(root){if(!drawingState.palette)return;const popover=document.createElement('div');popover.className='drawing-popover drawing-palette';const colors=document.createElement('div');colors.className='drawing-palette-row';if(drawingState.palette==='eraser'){const all=document.createElement('button');all.type='button';all.className='drawing-color';all.dataset.drawing='erasecolor:-1';all.textContent='全';all.setAttribute('aria-label','すべての色を消す');colors.append(all);}drawingVisibleColors.forEach(index=>{const button=document.createElement('button');button.type='button';button.className='drawing-color';button.dataset.drawing=(drawingState.palette==='pen'?'color:':'erasecolor:')+index;button.setAttribute('aria-pressed',String(drawingState.palette==='pen'?drawingState.color===index:drawingState.eraseColor===index));button.setAttribute('aria-label','色 '+(index+1));const swatch=document.createElement('i');swatch.style.background=drawingColors[index];button.append(swatch);colors.append(button);});popover.append(colors);if(drawingState.palette==='pen'){const widths=document.createElement('div');widths.className='drawing-palette-row';drawingWidths.forEach((width,index)=>{const button=document.createElement('button');button.type='button';button.className='drawing-width';button.dataset.drawing='width:'+index;button.setAttribute('aria-pressed',String(drawingState.widthIndex===index));button.setAttribute('aria-label','太さ '+(index+1));const line=document.createElement('i');line.style.height=Math.max(2,Math.round(width*300))+'px';button.append(line);widths.append(button);});popover.append(widths);}root.append(popover);}
+  function renderDrawingList(root){const list=document.createElement('section');list.className='drawing-page-list'+(drawingState.listOpen?' open':'');const heading=document.createElement('div');heading.className='drawing-list-head';const back=document.createElement('button');back.type='button';back.dataset.drawing='list-back';back.textContent='‹';back.setAttribute('aria-label','キャンバス編集へ戻る');const close=document.createElement('button');close.type='button';close.className='drawing-list-close';close.dataset.drawing='back';close.textContent='×';close.setAttribute('aria-label','キーボードへ戻る');heading.append(back,document.createTextNode('キャンバス一覧'),close);const grid=document.createElement('div');grid.className='drawing-page-grid';drawingState.pages.forEach((page,index)=>{const button=document.createElement('button');button.type='button';button.dataset.drawing='select:'+page.id;button.setAttribute('aria-label','キャンバス '+(index+1));button.setAttribute('aria-selected',String(page.id===drawingState.pageId));button.append(drawPage(page,160));grid.append(button);});list.append(heading,grid);root.append(list);}
+  function renderDrawingKeys(){keyMap=new Map();keyboard.classList.add('drawing-active');keys.replaceChildren();keys.className='keys drawing-picker';
+    const tools=document.createElement('div');tools.className='drawing-toolbar';const plus=drawingButton('new','new','新しいキャンバス');const pen=drawingButton('pen','pen','ペン。長押しで色と太さを選択',drawingState.tool==='pen');const eraser=drawingButton('eraser','eraser','消しゴム。長押しで消す色を選択',drawingState.tool==='eraser');const undo=drawingButton('undo','undo','元に戻す。長押しでやり直す');const paste=drawingButton('paste','paste','画像を貼り付け');tools.append(plus,pen,eraser,undo,paste);keys.append(tools);
+    const viewport=document.createElement('div');viewport.className='drawing-viewport';const canvas=drawPage(currentDrawing());canvas.className='drawing-canvas';viewport.append(canvas);const close=document.createElement('button');close.type='button';close.className='drawing-close';close.dataset.drawing='back';close.setAttribute('aria-label','キーボードへ戻る');close.textContent='×';close.addEventListener('click',event=>{event.stopPropagation();drawingState.active=false;drawingState.palette=null;drawingState.canvasMenu=false;drawingState.listOpen=false;render(true);});const minimap=document.createElement('canvas');minimap.className='drawing-minimap';minimap.hidden=drawingState.drawingPointerDown;viewport.append(close,minimap);keys.append(viewport);requestAnimationFrame(()=>{positionDrawingCanvas(viewport,canvas);drawMinimap(minimap,viewport,canvas);});
+    if(drawingState.canvasMenu){const menu=document.createElement('button');menu.type='button';menu.className='drawing-popover drawing-canvas-menu';menu.dataset.drawing='list';menu.textContent='キャンバス一覧';keys.append(menu);}renderDrawingPalette(keys);renderDrawingList(keys);
+    drawingLongPress(plus,()=>{drawingState.canvasMenu=!drawingState.canvasMenu;drawingState.palette=null;render();});drawingLongPress(pen,()=>{drawingState.palette='pen';drawingState.canvasMenu=false;render();});drawingLongPress(eraser,()=>{drawingState.palette='eraser';drawingState.canvasMenu=false;render();});drawingLongPress(undo,()=>drawingRedo());
+    const point=event=>{const bounds=canvas.getBoundingClientRect();return [Math.max(0,Math.min(1,(event.clientX-bounds.left)/bounds.width)),Math.max(0,Math.min(1,(event.clientY-bounds.top)/bounds.height))];};
+    const redrawPreview=()=>{const image=drawPage({...currentDrawing(),strokes:[...currentDrawing().strokes,drawingState.stroke]});const context=canvas.getContext('2d');context.clearRect(0,0,canvas.width,canvas.height);context.drawImage(image,0,0);drawMinimap(minimap,viewport,canvas);};
+    const stop=event=>event.stopPropagation();
+    viewport.addEventListener('pointerdown',event=>{if(event.target.closest('button'))return;event.preventDefault();stop(event);viewport.setPointerCapture(event.pointerId);drawingState.pointers.set(event.pointerId,[event.clientX,event.clientY]);if(drawingState.pointers.size===1){drawingState.drawingPointerDown=drawingState.tool==='pen'||drawingState.tool==='eraser';if(drawingState.drawingPointerDown)drawingState.stroke={color:drawingState.tool==='eraser'?(drawingState.eraseColor??-1):drawingState.color,erase:drawingState.tool==='eraser',width:drawingState.tool==='eraser'?.035:drawingWidths[drawingState.widthIndex],points:[point(event)]};}else {drawingState.stroke=null;drawingState.drawingPointerDown=false;}minimap.hidden=drawingState.drawingPointerDown;});
+    viewport.addEventListener('pointermove',event=>{if(!drawingState.pointers.has(event.pointerId))return;event.preventDefault();stop(event);const before=[...drawingState.pointers.values()];drawingState.pointers.set(event.pointerId,[event.clientX,event.clientY]);if(drawingState.pointers.size===2){const after=[...drawingState.pointers.values()],distance=values=>Math.hypot(values[0][0]-values[1][0],values[0][1]-values[1][1]),middle=values=>[(values[0][0]+values[1][0])/2,(values[0][1]+values[1][1])/2];const previousMid=middle(before),nextMid=middle(after);drawingState.zoom=Math.max(1,Math.min(4,drawingState.zoom*distance(after)/Math.max(1,distance(before))));drawingState.panX+=nextMid[0]-previousMid[0];drawingState.panY+=nextMid[1]-previousMid[1];drawingState.stroke=null;positionDrawingCanvas(viewport,canvas);drawMinimap(minimap,viewport,canvas);return;}if(drawingState.stroke){drawingState.stroke.points.push(point(event));redrawPreview();}});
+    const end=event=>{if(!drawingState.pointers.has(event.pointerId))return;event.preventDefault();stop(event);drawingState.pointers.delete(event.pointerId);const stroke=drawingState.stroke;drawingState.stroke=null;drawingState.drawingPointerDown=false;minimap.hidden=false;if(stroke&&stroke.points.length){stroke.points.push(point(event));drawingEdit([...currentDrawing().strokes,stroke]);}else {positionDrawingCanvas(viewport,canvas);drawMinimap(minimap,viewport,canvas);}};viewport.addEventListener('pointerup',end);viewport.addEventListener('pointercancel',event=>{drawingState.pointers.delete(event.pointerId);drawingState.stroke=null;drawingState.drawingPointerDown=false;minimap.hidden=false;});
   }
   function renderCandidates() {
     candidateBar.replaceChildren();
     snippetAction.hidden=true;
     personalInfoAction.hidden=true;
     drawingAction.hidden=true;
-    if(drawingState.active) { renderDrawingHistory(); return; }
-    candidateBar.classList.remove('drawing-history');
+    if(drawingState.active) { candidateBar.hidden=true;return; }
     const backPath='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z';
     for(const [button,category,cardPath,label] of [[snippetAction,'snippets',snippetCardPath,'定型文'],[personalInfoAction,'personal',personalInfoCardPath,'個人情報']]) {
       const active=personalInfoPickerVisible&&personalInfoPickerCategory===category;
@@ -1195,6 +1216,7 @@
   }
   function renderKeys() {
     if(drawingState.active) { renderDrawingKeys(); return; }
+    keyboard.classList.remove('drawing-active');
     if(personalInfoPickerVisible) {
       keyMap=new Map();keys.replaceChildren();keys.className='keys kana voice personal-info-picker';
       const values=document.createElement('div');values.className='personal-info-values';
@@ -1482,14 +1504,18 @@
     if(drawingButton) {
       const command=drawingButton.dataset.drawing;
       if(command==='new')drawingNewPage();
-      else if(command==='back'){drawingState.active=false;render();}
+      else if(command==='back'){drawingState.active=false;drawingState.palette=null;drawingState.canvasMenu=false;drawingState.listOpen=false;render(true);}
+      else if(command==='list'){drawingState.listOpen=true;drawingState.canvasMenu=false;render(true);}
+      else if(command==='list-back'){drawingState.listOpen=false;render(true);}
       else if(command==='undo')drawingUndo();
-      else if(command==='clear')drawingEdit([]);
-      else if(command==='eraser'){drawingState.erasing=true;drawingState.eraseColor=null;render();}
+      else if(command==='redo')drawingRedo();
+      else if(command==='pen'){drawingState.tool='pen';drawingState.palette=null;drawingState.canvasMenu=false;render(true);}
+      else if(command==='eraser'){drawingState.tool='eraser';drawingState.eraseColor=null;drawingState.palette=null;drawingState.canvasMenu=false;render(true);}
       else if(command==='paste')announce('ブラウザの入力欄は画像に対応していません。絵は保持します');
-      else if(command.startsWith('color:')){drawingState.erasing=false;drawingState.color=Number(command.split(':')[1]);render();}
-      else if(command.startsWith('erasecolor:')){drawingState.erasing=true;drawingState.eraseColor=Number(command.split(':')[1]);render();}
-      else if(command.startsWith('select:')){drawingState.pageId=command.slice(7);drawingState.undo=[];drawingState.zoom=1;render();}
+      else if(command.startsWith('color:')){drawingState.tool='pen';drawingState.color=Number(command.split(':')[1]);drawingState.palette=null;render(true);}
+      else if(command.startsWith('width:')){drawingState.tool='pen';drawingState.widthIndex=Number(command.split(':')[1]);drawingState.palette=null;render(true);}
+      else if(command.startsWith('erasecolor:')){drawingState.tool='eraser';drawingState.eraseColor=Number(command.split(':')[1]);drawingState.palette=null;render(true);}
+      else if(command.startsWith('select:')){drawingState.pageId=command.slice(7);drawingState.undo=[];drawingState.redo=[];drawingState.listOpen=false;resetDrawingViewport();render(true);}
       return;
     }
     const voiceCandidate=e.target.closest('button[data-voice-candidate]');
