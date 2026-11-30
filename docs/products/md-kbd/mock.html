@@ -98,6 +98,8 @@
   #ios-keyboard-demo .drawing-tool { position:relative; display:grid; place-items:center; flex:0 0 38px; width:39px; height:38px; padding:0; border:0; border-radius:8px; background:var(--ik-key); color:var(--ik-ink); box-shadow:0 1px 0 light-dark(#898c94,#141416); }
   #ios-keyboard-demo .drawing-tool svg { width:21px; height:21px; overflow:visible; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
   #ios-keyboard-demo .drawing-tool[aria-pressed=true] { color:var(--ik-selected-ink); background:var(--ik-selected); outline:1px solid var(--ik-blue); }
+  #ios-keyboard-demo .drawing-tool[data-drawing=eraser][aria-pressed=true] { color:#fff; background:#b44935; outline-color:#b44935; }
+  #ios-keyboard-demo[data-theme=dark] .drawing-tool[data-drawing=eraser][aria-pressed=true] { color:#36130d; background:#f5a293; outline-color:#f5a293; }
   #ios-keyboard-demo .drawing-tool.paste { margin-top:auto; }
   #ios-keyboard-demo .drawing-viewport { position:relative; flex:1 1 auto; min-width:0; overflow:hidden; border-radius:7px; background:var(--ik-bg); touch-action:none; }
   #ios-keyboard-demo .drawing-canvas { position:absolute; transform-origin:0 0; background:white; touch-action:none; }
@@ -120,8 +122,8 @@
   #ios-keyboard-demo .drawing-list-head { height:32px; display:flex; align-items:center; gap:8px; color:var(--ik-ink); font-size:14px; font-weight:600; }
   #ios-keyboard-demo .drawing-list-head button { width:29px; height:29px; padding:0; border:0; border-radius:6px; background:var(--ik-key); color:var(--ik-ink); font-size:22px; line-height:1; }
   #ios-keyboard-demo .drawing-list-head .drawing-list-close { margin-left:auto; }
-  #ios-keyboard-demo .drawing-page-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:43px; gap:6px; height:calc(100% - 37px); overflow-y:auto; align-content:start; }
-  #ios-keyboard-demo .drawing-page-grid button { padding:1px; overflow:hidden; border:2px solid transparent; border-radius:6px; background:white; }
+  #ios-keyboard-demo .drawing-page-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; height:calc(100% - 37px); overflow-y:auto; align-content:start; }
+  #ios-keyboard-demo .drawing-page-grid button { aspect-ratio:1; min-width:0; padding:1px; overflow:hidden; border:2px solid transparent; border-radius:6px; background:white; }
   #ios-keyboard-demo .drawing-page-grid button[aria-selected=true] { border-color:var(--ik-blue); }
   #ios-keyboard-demo .drawing-page-grid canvas { width:100%; height:100%; object-fit:contain; }
   #ios-keyboard-demo .drawing-delete-overlay { position:absolute; z-index:10; inset:0; display:grid; place-items:center; background:#000a; }
